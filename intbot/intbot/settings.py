@@ -30,8 +30,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Third party apps
     "django_extensions",
-    "django_tasks",
-    "django_tasks.backends.database",
+    "django_tasks_db",
     # Project apps
     "core",
 ]
@@ -120,7 +119,7 @@ APP_VERSION = os.environ.get("APP_VERSION", "latest")[:8]
 TASKS: dict[str, Any]
 
 
-CONFERENCE_START = datetime(2025, 7, 14, tzinfo=timezone.utc)
+CONFERENCE_START = datetime(2027, 7, 19, tzinfo=timezone.utc)
 
 
 # There are bunch of settings that we can skip on dev/testing environments if
@@ -233,7 +232,7 @@ if DJANGO_ENV == "dev":
 
     TASKS = {
         "default": {
-            "BACKEND": "django_tasks.backends.database.DatabaseBackend",
+            "BACKEND": "django_tasks_db.DatabaseBackend",
         }
     }
 
@@ -252,7 +251,9 @@ elif DJANGO_ENV == "test":
             "NAME": "intbot_database_test",
             "USER": "intbot_user",
             "PASSWORD": "intbot_password",
-            "HOST": "localhost",
+            # IP instead of "localhost", because pytest-socket blocks the DNS
+            # lookup that psycopg would do to resolve the hostname.
+            "HOST": "127.0.0.1",
             "PORT": "14672",
         }
     }
@@ -261,14 +262,7 @@ elif DJANGO_ENV == "test":
 
     TASKS = {
         "default": {
-            "BACKEND": "django_tasks.backends.immediate.ImmediateBackend",
-            # This setting doesn't really make sense in this context, but it
-            # makes it work in the test environment...
-            # TODO(artcz): Let's figure out later why.
-            # NOTE: in django-tasks tests the test harness seem to be quite
-            # different so maybe there's also something we can check in the
-            # library itself.
-            "ENQUEUE_ON_COMMIT": False,
+            "BACKEND": "django.tasks.backends.immediate.ImmediateBackend",
         }
     }
 
@@ -323,7 +317,7 @@ elif DJANGO_ENV == "local_container":
 
     TASKS = {
         "default": {
-            "BACKEND": "django_tasks.backends.database.DatabaseBackend",
+            "BACKEND": "django_tasks_db.DatabaseBackend",
         }
     }
 
@@ -370,7 +364,7 @@ elif DJANGO_ENV == "prod":
 
     TASKS = {
         "default": {
-            "BACKEND": "django_tasks.backends.database.DatabaseBackend",
+            "BACKEND": "django_tasks_db.DatabaseBackend",
         }
     }
 

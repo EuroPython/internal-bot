@@ -1,5 +1,5 @@
-import contextlib
 import json
+from types import SimpleNamespace
 from unittest import mock
 
 import pytest
@@ -49,12 +49,12 @@ def fix_async_db(request):
     Django always returns the same database connection independently of the thread
     the code that requests a db connection is in.
 
-    We were unable to use better patching methods (the target is asgiref/local.py),
-    so we resorted to mocking the _lock_storage context manager so that it returns a Mock.
-    That mock contains the default connection of the main thread (instead of the connection
-    of the running thread).
+    We replace the asgiref Local in which Django stores its connections with a plain
+    namespace. It contains the default connection of the main thread (instead of the
+    connection of the running thread).
 
-    This only works because our tests only ever use the default connection, which is the only thing our mock returns.
+    This only works because our tests only ever use the default connection, which is
+    the only thing the namespace contains.
 
     We apologize in advance for the shitty implementation.
     """
@@ -66,20 +66,14 @@ def fix_async_db(request):
         yield
         return
 
-    main_thread_local = connections._connections
     for conn in connections.all():
         conn.inc_thread_sharing()
 
-    main_thread_default_conn = main_thread_local._storage.default
-    main_thread_storage = main_thread_local._lock_storage
+    default_conn = connections["default"]
+    shared_connections = SimpleNamespace(default=default_conn)
 
-    @contextlib.contextmanager
-    def _lock_storage():
-        yield mock.Mock(default=main_thread_default_conn)
-
-    try:
-        with mock.patch.object(main_thread_default_conn, "close"):
-            object.__setattr__(main_thread_local, "_lock_storage", _lock_storage)
-            yield
-    finally:
-        object.__setattr__(main_thread_local, "_lock_storage", main_thread_storage)
+    with (
+        mock.patch.object(default_conn, "close"),
+        mock.patch.object(connections, "_connections", shared_connections),
+    ):
+        yield
