@@ -119,7 +119,7 @@ APP_VERSION = os.environ.get("APP_VERSION", "latest")[:8]
 TASKS: dict[str, Any]
 
 
-CONFERENCE_START = datetime(2025, 7, 14, tzinfo=timezone.utc)
+CONFERENCE_START = datetime(2027, 7, 19, tzinfo=timezone.utc)
 
 
 # There are bunch of settings that we can skip on dev/testing environments if

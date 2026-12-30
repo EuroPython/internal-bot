@@ -205,7 +205,7 @@ async def test_polling_messages_sends_message_if_not_sent_and_sets_sent_at():
 
 
 @pytest.mark.asyncio
-@freeze_time("2025-04-05")
+@freeze_time("2027-04-10")
 async def test_until():
     ctx = AsyncMock()
 
