@@ -5,7 +5,7 @@ from core.integrations.zammad import prep_zammad_webhook
 from core.bot.channel_router import discord_channel_router, dont_send_it
 from core.models import DiscordMessage, Webhook
 from django.utils import timezone
-from django_tasks import task
+from django.tasks import task
 
 logger = logging.getLogger()
 

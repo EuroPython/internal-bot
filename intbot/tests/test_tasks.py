@@ -12,7 +12,7 @@ from core.tasks import (
     process_zammad_webhook,
 )
 from django.utils import timezone
-from django_tasks import TaskResultStatus
+from django.tasks import TaskResultStatus
 from httpx import Response
 
 
