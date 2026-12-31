@@ -4,20 +4,20 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/build_and_deploy.yml':
-        - 'actions/cache@v3.5.0'
-        - 'actions/checkout@v3.7.0'
+        - 'actions/cache@v6.1.0'
+        - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v5.4.2'
-        - 'docker/setup-buildx-action@v2.10.0'
-        - 'webfactory/ssh-agent@v0.9.0'
+        - 'docker/setup-buildx-action@v3.12.0'
+        - 'webfactory/ssh-agent@v0.9.1'
 dependencies:
-    'actions/cache@v3.5.0':
-        ref: 'v3.5.0'
-        commit: 'sha1-6f8efc29b200d32929f49075959781ed54ec270c'
+    'actions/cache@v6.1.0':
+        ref: 'v6.1.0'
+        commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         owner_id: 44036562
         repo_id: 215566462
-    'actions/checkout@v3.7.0':
-        ref: 'v3.7.0'
-        commit: 'sha1-a37ce9120846195fa4ece8f58b268e6043cb2f26'
+    'actions/checkout@v7.0.1':
+        ref: 'v7.0.1'
+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
     'astral-sh/setup-uv@v5.4.2':
@@ -25,13 +25,13 @@ dependencies:
         commit: 'sha1-d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86'
         owner_id: 115962839
         repo_id: 846733598
-    'docker/setup-buildx-action@v2.10.0':
-        ref: 'v2.10.0'
-        commit: 'sha1-885d1462b80bc1c1c7f0b00334ad271f09369c55'
+    'docker/setup-buildx-action@v3.12.0':
+        ref: 'v3.12.0'
+        commit: 'sha1-8d2750c68a42422c14e847fe6c8ac0403b4cbd6f'
         owner_id: 5429470
         repo_id: 288485773
-    'webfactory/ssh-agent@v0.9.0':
-        ref: 'v0.9.0'
-        commit: 'sha1-dc588b651fe13675774614f8e6a936a468676387'
+    'webfactory/ssh-agent@v0.9.1':
+        ref: 'v0.9.1'
+        commit: 'sha1-a6f90b1f127823b31d4d4a8d96047790581349bd'
         owner_id: 135788
         repo_id: 208510314
