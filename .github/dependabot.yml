@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # Maintain dependencies for GitHub Actions
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: quarterly
+    groups:
+      actions:
+        patterns:
+          - "*"
+    cooldown:
+      # https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns
+      # Cooldowns protect against supply chain attacks by avoiding the
+      # highest-risk window immediately after new releases.
+      default-days: 7
+
+  # Maintain dependencies for Python
+  - package-ecosystem: uv
+    directory: "/"
+    schedule:
+      interval: quarterly
+    groups:
+      uv:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 7
